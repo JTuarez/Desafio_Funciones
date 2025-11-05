@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pagina</title>
+    <style>
+      #key {
+        width: 200px;
+        height: 200px;
+        border: 1px solid black;
+        display: inline-flex;
+        justify-content: center;
+        place-items: center;
+      }
+
+      .miClase {
+        width: 200px;
+        height: 200px;
+        border: 1px solid black;
+        display: inline-flex;
+        justify-content: center;
+        place-items: center;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Presione "a", "s", "d" para guardar un color</h1>
+    <div id="key">div</div>
+    <h1>Presione "q", "w", "e" para crear un div nuevo</h1>
+    <div id="contenedor"></div>
+  </body>
+  <script>
+    const a = "pink";
+    const s = "orange";
+    const d = "cyan";
+    const div1 = document.getElementById("key");
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "a") {
+        div1.style.backgroundColor = a;
+      } else if (event.key === "s") {
+        div1.style.backgroundColor = s;
+      } else if (event.key === "d") {
+        div1.style.backgroundColor = d;
+      }
+    });
+
+    const q = "purple";
+    const w = "gray";
+    const e = "#6F4E37";
+
+    const contenedor = document.getElementById("contenedor");
+    const nuevoDiv = document.createElement("div");
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "q") {
+        nuevoDiv.textContent = "Div q";
+        nuevoDiv.style.backgroundColor = q;
+        nuevoDiv.classList.add("miClase");
+        contenedor.appendChild(nuevoDiv);
+      } else if (event.key === "w") {
+        nuevoDiv.textContent = "Div w";
+        nuevoDiv.style.backgroundColor = w;
+        nuevoDiv.classList.add("miClase");
+        contenedor.appendChild(nuevoDiv);
+      } else if (event.key === "e") {
+        nuevoDiv.textContent = "Div e";
+        nuevoDiv.style.backgroundColor = e;
+        nuevoDiv.classList.add("miClase");
+        contenedor.appendChild(nuevoDiv);
+      }
+    });
+  </script>
+</html>
